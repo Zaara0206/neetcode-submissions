@@ -1,0 +1,46 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+
+class Solution {
+
+    public int goodNodes(TreeNode root) {
+        return dfs(root, Integer.MIN_VALUE);
+    }
+
+    public int dfs(TreeNode root, int maxValue) {
+
+        // Base case
+        if (root == null) {
+            return 0;
+        }
+
+        int count = 0;
+
+        // Check whether current node is good
+        if (root.val >= maxValue) {
+            count = 1;
+        }
+
+        // Update maximum value on the current path
+        maxValue = Math.max(maxValue, root.val);
+
+        // Count good nodes in left and right subtrees
+        count += dfs(root.left, maxValue);
+        count += dfs(root.right, maxValue);
+
+        return count;
+    }
+}
